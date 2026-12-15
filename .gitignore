@@ -1,0 +1,12 @@
+node_modules/
+dist/
+artifacts/
+.DS_Store
+
+# Local review notes, browser checks and release bundles
+/VALIDATION.md
+/CHROMEWEBSTORE.md
+/scripts/verify-native.mjs
+/*.zip
+.env
+.env.*

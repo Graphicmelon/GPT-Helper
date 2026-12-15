@@ -1,0 +1,41 @@
+.gph-sidebar{--gph-eo:cubic-bezier(.23,1,.32,1);--gph-es:cubic-bezier(.32,.72,0,1);--gph-ei:cubic-bezier(.4,0,1,1)}
+.gph-heading-row{min-height:40px;display:flex;align-items:center;gap:4px}.gph-fallback-heading{padding:0 8px 0 18px;font-size:14px;font-weight:500}.gph-heading-row{padding-inline-end:38px}.gph-heading-row>#gpt-helper-root{position:absolute;inset:0;display:block;width:100%;margin:0;z-index:2;line-height:1.5;pointer-events:none}.gph-heading-row.gph-managing>:not(#gpt-helper-root){visibility:hidden;pointer-events:none}
+#gpt-helper-actions{position:absolute;left:12px;right:12px;bottom:14px;z-index:30;pointer-events:none;line-height:1.5;color:var(--text-primary,inherit)}#gpt-helper-actions.gph-mode{pointer-events:auto}.gph-history-active{padding-bottom:100px!important}
+.gph-native-row{position:relative!important;transition:opacity 160ms ease,transform 200ms var(--gph-ei),max-height 300ms var(--gph-es) 120ms,margin 300ms var(--gph-es) 120ms,padding 300ms var(--gph-es) 120ms;max-height:var(--gph-row-height,64px)}.gph-native-row.gph-selected{background:var(--gph-selected-surface,rgba(128,128,128,.15));border-radius:8px}.gph-native-link{position:relative!important;transition:padding-inline-start 320ms var(--gph-es) var(--gph-stagger),color 240ms ease,transform 220ms var(--gph-eo)!important}.gph-managing .gph-native-link,.gph-native-link.gph-managing{padding-inline-start:calc(var(--gph-indent,10px) + 30px)!important;cursor:pointer}.gph-native-row.gph-managing:active{transform:scale(.99)}.gph-marker{position:absolute;left:10px;top:50%;margin-top:-10px;width:20px;height:20px;opacity:0;transform:translateX(-6px) scale(.9);transition:opacity 320ms var(--gph-eo),transform 320ms var(--gph-es);pointer-events:none}.gph-managing .gph-marker{opacity:1;transform:none;transition-delay:var(--gph-stagger)}.gph-box{position:absolute;inset:0;border:1.5px solid #777;border-radius:6px;transition:opacity 180ms ease,transform 240ms var(--gph-eo)}.gph-fill{position:absolute;inset:-1.5px;background:var(--text-primary,currentColor);border-radius:6px;opacity:0;transform:scale(.5);transition:opacity 100ms ease,transform 160ms var(--gph-ei)}.gph-box svg{position:absolute;left:0;top:0;width:17px;height:17px;fill:none;stroke:var(--gph-surface,#171717);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gph-box path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 100ms var(--gph-ei)}.gph-selected .gph-fill{opacity:1;transform:scale(1);transition:opacity 150ms ease,transform 220ms var(--gph-eo)}.gph-selected .gph-box path{stroke-dashoffset:0;transition:stroke-dashoffset 240ms var(--gph-eo) 70ms}.gph-spinner,.gph-failure{position:absolute;inset:1px;opacity:0;transform:scale(.6);transition:opacity 180ms ease,transform 240ms var(--gph-eo)}.gph-spinner{border:1.6px solid #7775;border-top-color:currentColor;border-radius:50%}.gph-failure{border:1.5px solid #ff6b5e;border-radius:50%;color:#ff6b5e;text-align:center;font-size:13px;line-height:15px;font-weight:600}.gph-active .gph-box,.gph-failed .gph-box{opacity:0;transform:scale(.6)}.gph-active .gph-spinner{opacity:1;transform:scale(1);animation:gph-spin 900ms linear infinite}.gph-native-link.gph-queued,.gph-queued .gph-native-link{color:var(--text-tertiary,#8e8e8e)!important}.gph-native-link.gph-failed,.gph-failed .gph-native-link{color:#ff6b5e!important}.gph-failed .gph-failure{opacity:1;transform:scale(1)}.gph-removed{opacity:0;transform:translateX(-6px);max-height:0!important;overflow:hidden!important;margin-block:0!important;padding-block:0!important;pointer-events:none}.gph-native-row.gph-managing button[inert]{opacity:0;pointer-events:none}.gph-native-row:not(.gph-managing) .gph-marker{visibility:hidden}
+@keyframes gph-spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.gph-native-row,.gph-native-link,.gph-marker,.gph-box,.gph-fill,.gph-box path,.gph-spinner,.gph-failure{transition:none!important;transform:none!important}.gph-native-row:active{transform:none!important}.gph-active .gph-spinner{animation:gph-spin 900ms linear infinite}}
+.gph-removed{min-height:0!important}
+/* The app-shell row owns its padding and hover actions outside the link. */
+.gph-shell-row.gph-managing{pointer-events:auto!important}[data-sidebar-cycle-item] .gph-marker{left:0}.gph-shell-row.gph-managing .gph-native-link{padding-inline-start:30px!important}.gph-shell-row.gph-managing button[inert]{visibility:hidden}
+
+/* Keep hover controls in their final layout slot; animate only their reveal. */
+.gph-heading-actions .gph-actions-reveal{
+  width:max-content!important;
+  overflow:visible!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  transition:none;
+  --gph-slide:10px;
+}
+.gph-heading-row:not(.gph-managing):is(:hover,:focus-within,:has(.gph-heading-actions [data-state="open"])) .gph-actions-reveal{
+  opacity:1!important;
+  pointer-events:auto!important;
+  --gph-slide:0px;
+}
+@media(prefers-reduced-motion:no-preference){
+  .gph-heading-actions .gph-actions-reveal{
+    transition:opacity 160ms ease;
+  }
+  .gph-actions-reveal button{
+    translate:var(--gph-slide) 0;
+    transition:translate 240ms var(--gph-eo),opacity 150ms ease,color 150ms ease;
+  }
+  .gph-actions-reveal button + button{
+    transition-delay:32ms,0s,0s;
+  }
+  .gph-heading-row.gph-managing .gph-actions-reveal,
+  .gph-heading-row.gph-managing .gph-actions-reveal button{transition:none}
+}
+
+/* Reserve one 24px control plus the native 4px gap and 6px end inset. */
+[data-sidebar-archive-motion].gph-heading-row{position:relative;padding-inline-end:34px!important}
+[data-sidebar-archive-motion].gph-heading-row.gph-managing>:not(#gpt-helper-root){opacity:0!important;pointer-events:none!important}
